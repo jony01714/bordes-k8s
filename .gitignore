@@ -1,0 +1,17 @@
+# Fotos, zips descargados y salidas de los pods: se regeneran con los scripts
+datos/
+*.zip
+*.png
+!resultados/**/*.png
+*.jpg
+*.jpeg
+# Mediciones con el dataset equivocado (se conservan localmente, no son parte de la entrega)
+resultados/descartado-dataset-train/
+# Entorno de Python
+.venv/
+__pycache__/
+*.pyc
+# Configuración local (se versiona config.env.example) y corrida de prueba previa al barrido
+config.env
+resultados/calibracion/
+resultados/.warmup
