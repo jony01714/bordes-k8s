@@ -44,7 +44,7 @@ if [ "$LOCAL" = "1" ]; then
   echo "== Validación local: build $PLATFORMS sin push =="
   docker buildx build --builder "$BUILDER" --platform "$PLATFORMS" "${ETIQUETAS[@]}" -t "$IMAGE" app/
   echo "== Prueba de humo (amd64, cargada en el docker local como bordes:local-test) =="
-  docker buildx build --builder "$BUILDER" --platform linux/amd64 --load -t bordes:local-test app/
+  docker buildx build --builder "$BUILDER" --platform linux/amd64 "${ETIQUETAS[@]}" --load -t bordes:local-test app/
   docker run --rm --entrypoint python bordes:local-test -c \
     "import cv2, numpy, platform; print('ok', platform.machine(), 'cv2', cv2.__version__, 'numpy', numpy.__version__)"
   echo "Validación local correcta (no se publicó nada)."
