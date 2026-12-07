@@ -1,0 +1,28 @@
+[worker 0/4] estrategia=tamano fotos=25 de 100
+[worker 0] listo en 7.02 s
+[worker 1/4] estrategia=tamano fotos=25 de 100
+[worker 1] listo en 6.52 s
+[worker 2/4] estrategia=tamano fotos=25 de 100
+[worker 2] listo en 6.57 s
+[worker 3/4] estrategia=tamano fotos=25 de 100
+[worker 3] listo en 5.90 s
+mosaico.png con 12 imágenes
+{
+  "partes": 4,
+  "fotos": 100,
+  "errores": 0,
+  "tiempo_parte_min_s": 5.8969,
+  "tiempo_parte_max_s": 7.0244,
+  "tiempo_parte_media_s": 6.5035,
+  "desbalance_max_sobre_media": 1.0801,
+  "cv_tiempos": 0.0617,
+  "ventana_pared_s": 26.9053,
+  "pods_por_nodo": {
+    "jony-vivobook": 4
+  },
+  "estrategia": "tamano"
+}
+
+real	0m28.038s
+user	0m29.277s
+sys	0m8.430s

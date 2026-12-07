@@ -1,0 +1,4 @@
+Ejecución: bordes-bloques-p1-r1 (100 fotos con estado ok)
+Correlación de Pearson ms vs bytes:   r = 0.4989
+Correlación de Pearson ms vs pixeles: r = 0.6663
+ms por foto: mín 110.018, máx 277.648, promedio 189.468

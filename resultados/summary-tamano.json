@@ -1,0 +1,17 @@
+{
+  "partes": 16,
+  "fotos": 100,
+  "errores": 0,
+  "tiempo_parte_min_s": 1.0822,
+  "tiempo_parte_max_s": 4.893,
+  "tiempo_parte_media_s": 1.4292,
+  "desbalance_max_sobre_media": 3.4236,
+  "cv_tiempos": 0.6295,
+  "ventana_pared_s": 342.728,
+  "pods_por_nodo": {
+    "bordes-worker2": 7,
+    "bordes-worker": 4,
+    "bordes-worker3": 5
+  },
+  "estrategia": "tamano"
+}

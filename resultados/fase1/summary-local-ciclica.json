@@ -1,0 +1,15 @@
+{
+  "partes": 4,
+  "fotos": 100,
+  "errores": 0,
+  "tiempo_parte_min_s": 5.7815,
+  "tiempo_parte_max_s": 7.0404,
+  "tiempo_parte_media_s": 6.424,
+  "desbalance_max_sobre_media": 1.096,
+  "cv_tiempos": 0.0753,
+  "ventana_pared_s": 26.6471,
+  "pods_por_nodo": {
+    "jony-vivobook": 4
+  },
+  "estrategia": "ciclica"
+}

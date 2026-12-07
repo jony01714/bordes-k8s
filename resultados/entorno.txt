@@ -1,0 +1,53 @@
+Entorno de ejecución (capturado el 2026-12-06T20:47:26-06:00, con el barrido en curso)
+
+== CPU
+nproc: 8
+Model name:                              11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      4
+Socket(s):                               1
+CPU max MHz:                             4200.0000
+
+== Memoria (free -h)
+               total        used        free      shared  buff/cache   available
+Mem:            10Gi       4.8Gi       373Mi       646Mi       6.7Gi       6.1Gi
+Swap:          4.0Gi       1.5Gi       2.5Gi
+
+== Disco de datos/ y de Docker
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb2       458G  136G  300G  32% /
+
+== Docker (docker info)
+Servidor 29.2.1 | CPUs 8 | Memoria 11685253120 bytes | cgroup systemd v2 | raíz /var/lib/docker
+
+== Límites de recursos de los nodos kind (docker inspect HostConfig; 0 = sin límite)
+bordes-control-plane: NanoCpus=0 CpuQuota=0 CpusetCpus='' Memory=0 MemorySwap=0
+bordes-worker: NanoCpus=0 CpuQuota=0 CpusetCpus='' Memory=0 MemorySwap=0
+bordes-worker2: NanoCpus=0 CpuQuota=0 CpusetCpus='' Memory=0 MemorySwap=0
+bordes-worker3: NanoCpus=0 CpuQuota=0 CpusetCpus='' Memory=0 MemorySwap=0
+
+== Capacidad que Kubernetes ve en cada nodo
+NODO                   CPU   MEMORIA      CPU_ASIGNABLE
+bordes-control-plane   8     11411380Ki   8
+bordes-worker          8     11411380Ki   8
+bordes-worker2         8     11411380Ki   8
+bordes-worker3         8     11411380Ki   8
+
+== Versiones
+kind v0.33.0 go1.26.7 linux/amd64
+Client Version: v1.37.2
+Kustomize Version: v5.8.1
+Server Version: v1.37.0
+Imagen bordes:1.0 sha256:cb6c699b64def9f71e6e42ed846e248e91abcd7d099577f224fe2da02e2b2ab1 creada 2026-12-06T19:41:55.755882984-06:00
+Python del equipo 3.13.3 | cv2 5.1.0 | numpy 2.5.5 | matplotlib 3.11.2
+
+== Dataset y parámetros
+DATASET=div2k
+CARPETA_LOCAL=datos/entrada/DIV2K_valid_HR
+INPUT_DIR=/data/entrada/DIV2K_valid_HR
+FOTOS=100
+INPUT_DIR=/data/entrada/DIV2K_valid_HR
+LIMIT=0
+TOTAL=16 tareas por Job, p en {1,2,4,8}, 3 repeticiones, estrategias bloques/ciclica/tamano, SAVE_EDGES=0.
+Pods: requests cpu 250m / memoria 256Mi, limits cpu 1 / memoria 1Gi; runAsUser/runAsGroup 1000/1000, runAsNonRoot.
+T(p) = completionTime - startTime del Job (resolución 1 s); se reporta el promedio de las 3 repeticiones.

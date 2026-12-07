@@ -1,0 +1,17 @@
+{
+  "partes": 16,
+  "fotos": 100,
+  "errores": 0,
+  "tiempo_parte_min_s": 0.0,
+  "tiempo_parte_max_s": 1.4535,
+  "tiempo_parte_media_s": 1.1818,
+  "desbalance_max_sobre_media": 1.2299,
+  "cv_tiempos": 0.3244,
+  "ventana_pared_s": 304.3422,
+  "pods_por_nodo": {
+    "bordes-worker2": 7,
+    "bordes-worker3": 6,
+    "bordes-worker": 3
+  },
+  "estrategia": "bloques"
+}

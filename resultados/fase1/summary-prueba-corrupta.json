@@ -1,0 +1,15 @@
+{
+  "partes": 4,
+  "fotos": 9,
+  "errores": 2,
+  "tiempo_parte_min_s": 0.2408,
+  "tiempo_parte_max_s": 0.4864,
+  "tiempo_parte_media_s": 0.4084,
+  "desbalance_max_sobre_media": 1.1911,
+  "cv_tiempos": 0.2409,
+  "ventana_pared_s": 2.4398,
+  "pods_por_nodo": {
+    "jony-vivobook": 4
+  },
+  "estrategia": "tamano"
+}

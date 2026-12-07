@@ -1,0 +1,28 @@
+[worker 0/4] estrategia=bloques fotos=25 de 100
+[worker 0] listo en 5.63 s
+[worker 1/4] estrategia=bloques fotos=25 de 100
+[worker 1] listo en 5.37 s
+[worker 2/4] estrategia=bloques fotos=25 de 100
+[worker 2] listo en 6.40 s
+[worker 3/4] estrategia=bloques fotos=25 de 100
+[worker 3] listo en 5.78 s
+mosaico.png con 12 imágenes
+{
+  "partes": 4,
+  "fotos": 100,
+  "errores": 0,
+  "tiempo_parte_min_s": 5.3677,
+  "tiempo_parte_max_s": 6.402,
+  "tiempo_parte_media_s": 5.7957,
+  "desbalance_max_sobre_media": 1.1046,
+  "cv_tiempos": 0.0655,
+  "ventana_pared_s": 24.1459,
+  "pods_por_nodo": {
+    "jony-vivobook": 4
+  },
+  "estrategia": "bloques"
+}
+
+real	0m25.690s
+user	0m29.381s
+sys	0m8.643s

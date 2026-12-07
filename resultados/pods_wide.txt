@@ -1,0 +1,17 @@
+NAME                   READY   STATUS      RESTARTS   AGE     IP             NODE             NOMINATED NODE   READINESS GATES
+bordes-demo-0-pmkw5    0/1     Completed   0          9m37s   10.244.1.182   bordes-worker2   <none>           <none>
+bordes-demo-1-jwsdl    0/1     Completed   0          9m36s   10.244.3.218   bordes-worker3   <none>           <none>
+bordes-demo-10-59c52   0/1     Completed   0          2m49s   10.244.3.220   bordes-worker3   <none>           <none>
+bordes-demo-11-dth2d   0/1     Completed   0          2m49s   10.244.1.187   bordes-worker2   <none>           <none>
+bordes-demo-12-xpxxz   0/1     Completed   0          88s     10.244.3.221   bordes-worker3   <none>           <none>
+bordes-demo-13-vmq8g   0/1     Completed   0          84s     10.244.1.188   bordes-worker2   <none>           <none>
+bordes-demo-14-fbk87   0/1     Completed   0          83s     10.244.1.189   bordes-worker2   <none>           <none>
+bordes-demo-15-m7vkg   0/1     Completed   0          83s     10.244.2.90    bordes-worker    <none>           <none>
+bordes-demo-2-gzwvm    0/1     Completed   0          9m36s   10.244.2.87    bordes-worker    <none>           <none>
+bordes-demo-3-mmhdc    0/1     Completed   0          9m35s   10.244.1.183   bordes-worker2   <none>           <none>
+bordes-demo-4-844kb    0/1     Completed   0          8m30s   10.244.2.88    bordes-worker    <none>           <none>
+bordes-demo-5-zntwb    0/1     Completed   0          8m26s   10.244.1.184   bordes-worker2   <none>           <none>
+bordes-demo-6-42j28    0/1     Completed   0          8m24s   10.244.1.185   bordes-worker2   <none>           <none>
+bordes-demo-7-l5l6t    0/1     Completed   0          8m24s   10.244.3.219   bordes-worker3   <none>           <none>
+bordes-demo-8-ngcgd    0/1     Completed   0          2m49s   10.244.1.186   bordes-worker2   <none>           <none>
+bordes-demo-9-5c2jz    0/1     Completed   0          2m49s   10.244.2.89    bordes-worker    <none>           <none>

@@ -1,0 +1,155 @@
+RESULTADO,bloques,4,1,701
+
+== pods del Job (el índice 3 aparece con un intento en Error y otro en Completed) ==
+NAME                    READY   STATUS      RESTARTS   AGE     IP             NODE             NOMINATED NODE   READINESS GATES
+bordes-fallo-0-crjqp    0/1     Completed   0          11m     10.244.1.176   bordes-worker2   <none>           <none>
+bordes-fallo-1-4kv75    0/1     Completed   0          11m     10.244.3.212   bordes-worker3   <none>           <none>
+bordes-fallo-10-tqx8l   0/1     Completed   0          7m40s   10.244.2.84    bordes-worker    <none>           <none>
+bordes-fallo-11-nggxx   0/1     Completed   0          3m22s   10.244.1.180   bordes-worker2   <none>           <none>
+bordes-fallo-12-mgb4q   0/1     Completed   0          3m21s   10.244.1.181   bordes-worker2   <none>           <none>
+bordes-fallo-13-7v89p   0/1     Completed   0          3m21s   10.244.3.217   bordes-worker3   <none>           <none>
+bordes-fallo-14-nnzj9   0/1     Completed   0          3m20s   10.244.2.85    bordes-worker    <none>           <none>
+bordes-fallo-15-6v9wx   0/1     Completed   0          38s     10.244.2.86    bordes-worker    <none>           <none>
+bordes-fallo-2-wpxxs    0/1     Completed   0          11m     10.244.3.213   bordes-worker3   <none>           <none>
+bordes-fallo-3-4mgcj    0/1     Error       0          11m     10.244.2.82    bordes-worker    <none>           <none>
+bordes-fallo-3-74s5l    0/1     Completed   0          10m     10.244.1.178   bordes-worker2   <none>           <none>
+bordes-fallo-4-p8cbv    0/1     Completed   0          10m     10.244.1.177   bordes-worker2   <none>           <none>
+bordes-fallo-5-bmnhq    0/1     Completed   0          10m     10.244.3.214   bordes-worker3   <none>           <none>
+bordes-fallo-6-t6ps9    0/1     Completed   0          10m     10.244.2.83    bordes-worker    <none>           <none>
+bordes-fallo-7-2kxdr    0/1     Completed   0          7m45s   10.244.3.216   bordes-worker3   <none>           <none>
+bordes-fallo-8-pckqn    0/1     Completed   0          7m45s   10.244.3.215   bordes-worker3   <none>           <none>
+bordes-fallo-9-khv5v    0/1     Completed   0          7m41s   10.244.1.179   bordes-worker2   <none>           <none>
+
+== estado del Job ==
+succeededIndexes= failedIndexes= failed=1
+== logs del intento fallido ==
+[pod/bordes-fallo-4-p8cbv/worker] [worker 4/16] estrategia=bloques fotos=7 de 100
+[pod/bordes-fallo-4-p8cbv/worker] [worker 4] listo en 5.07 s
+[pod/bordes-fallo-6-t6ps9/worker] [worker 6/16] estrategia=bloques fotos=7 de 100
+[pod/bordes-fallo-6-t6ps9/worker] [worker 6] listo en 1.49 s
+[pod/bordes-fallo-8-pckqn/worker] [worker 8/16] estrategia=bloques fotos=7 de 100
+[pod/bordes-fallo-8-pckqn/worker] [worker 8] listo en 6.06 s
+[pod/bordes-fallo-10-tqx8l/worker] [worker 10/16] estrategia=bloques fotos=7 de 100
+[pod/bordes-fallo-10-tqx8l/worker] [worker 10] listo en 6.00 s
+[pod/bordes-fallo-7-2kxdr/worker] [worker 7/16] estrategia=bloques fotos=7 de 100
+[pod/bordes-fallo-7-2kxdr/worker] [worker 7] listo en 1.29 s
+[pod/bordes-fallo-9-khv5v/worker] [worker 9/16] estrategia=bloques fotos=7 de 100
+[pod/bordes-fallo-9-khv5v/worker] [worker 9] listo en 7.09 s
+[pod/bordes-fallo-1-4kv75/worker] [worker 1/16] estrategia=bloques fotos=7 de 100
+[pod/bordes-fallo-1-4kv75/worker] [worker 1] listo en 1.38 s
+[pod/bordes-fallo-12-mgb4q/worker] [worker 12/16] estrategia=bloques fotos=7 de 100
+[pod/bordes-fallo-12-mgb4q/worker] [worker 12] listo en 7.32 s
+[pod/bordes-fallo-14-nnzj9/worker] [worker 14/16] estrategia=bloques fotos=2 de 100
+[pod/bordes-fallo-14-nnzj9/worker] [worker 14] listo en 0.41 s
+[pod/bordes-fallo-2-wpxxs/worker] [worker 2/16] estrategia=bloques fotos=7 de 100
+[pod/bordes-fallo-2-wpxxs/worker] [worker 2] listo en 1.45 s
+[pod/bordes-fallo-3-4mgcj/worker] [worker 3] FALLO INYECTADO (primer intento)
+[pod/bordes-fallo-5-bmnhq/worker] [worker 5/16] estrategia=bloques fotos=7 de 100
+[pod/bordes-fallo-5-bmnhq/worker] [worker 5] listo en 1.52 s
+[pod/bordes-fallo-0-crjqp/worker] [worker 0/16] estrategia=bloques fotos=7 de 100
+[pod/bordes-fallo-0-crjqp/worker] [worker 0] listo en 1.33 s
+[pod/bordes-fallo-13-7v89p/worker] [worker 13/16] estrategia=bloques fotos=7 de 100
+[pod/bordes-fallo-13-7v89p/worker] [worker 13] listo en 23.79 s
+[pod/bordes-fallo-3-74s5l/worker] [worker 3] reintento: el fallo ya se inyectó antes, continúa
+[pod/bordes-fallo-3-74s5l/worker] [worker 3/16] estrategia=bloques fotos=7 de 100
+[pod/bordes-fallo-3-74s5l/worker] [worker 3] listo en 4.87 s
+[pod/bordes-fallo-11-nggxx/worker] [worker 11/16] estrategia=bloques fotos=7 de 100
+[pod/bordes-fallo-11-nggxx/worker] [worker 11] listo en 24.31 s
+[pod/bordes-fallo-15-6v9wx/worker] [worker 15/16] estrategia=bloques fotos=0 de 100
+[pod/bordes-fallo-15-6v9wx/worker] [worker 15] listo en 0.00 s
+
+== kubectl describe job bordes-fallo (reintento por índice) ==
+Name:               bordes-fallo
+Namespace:          default
+Selector:           batch.kubernetes.io/controller-uid=6e23ad06-04d9-406f-8738-342ca2a85646
+Labels:             app=bordes
+Annotations:        <none>
+Parallelism:        4
+Completions:        16
+Completion Mode:    Indexed
+Suspend:            false
+Backoff Limit:      2147483647
+Start Time:         Mon, 07 Dec 2026 00:55:22 -0600
+Completed At:       Mon, 07 Dec 2026 01:07:03 -0600
+Duration:           11m
+Pods Statuses:      0 Active (0 Ready) / 16 Succeeded / 1 Failed
+Completed Indexes:  0-15
+Pod Template:
+  Labels:  app=bordes
+           batch.kubernetes.io/controller-uid=6e23ad06-04d9-406f-8738-342ca2a85646
+           batch.kubernetes.io/job-name=bordes-fallo
+           controller-uid=6e23ad06-04d9-406f-8738-342ca2a85646
+           job-name=bordes-fallo
+  Containers:
+   worker:
+    Image:      bordes:1.0
+    Port:       <none>
+    Host Port:  <none>
+    Limits:
+      cpu:     1
+      memory:  1Gi
+    Requests:
+      cpu:     250m
+      memory:  256Mi
+    Environment:
+      STRATEGY:    bloques
+      TOTAL:       16
+      RUN_ID:      bordes-fallo
+      INPUT_DIR:   /data/entrada/DIV2K_valid_HR
+      LIMIT:       0
+      SAVE_EDGES:  0
+      FAIL_INDEX:  3
+      NODE_NAME:    (v1:spec.nodeName)
+    Mounts:
+      /data from datos (rw)
+  Volumes:
+   datos:
+    Type:          HostPath (bare host directory volume)
+    Path:          /data
+    HostPathType:  Directory
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age                    From            Message
+  ----    ------            ----                   ----            -------
+  Normal  SuccessfulCreate  11m                    job-controller  Created pod: bordes-fallo-0-crjqp
+  Normal  SuccessfulCreate  11m                    job-controller  Created pod: bordes-fallo-1-4kv75
+  Normal  SuccessfulCreate  11m                    job-controller  Created pod: bordes-fallo-2-wpxxs
+  Normal  SuccessfulCreate  11m                    job-controller  Created pod: bordes-fallo-3-4mgcj
+  Normal  SuccessfulCreate  10m                    job-controller  Created pod: bordes-fallo-3-74s5l
+  Normal  SuccessfulCreate  10m                    job-controller  Created pod: bordes-fallo-4-p8cbv
+  Normal  SuccessfulCreate  10m                    job-controller  Created pod: bordes-fallo-5-bmnhq
+  Normal  SuccessfulCreate  10m                    job-controller  Created pod: bordes-fallo-6-t6ps9
+  Normal  SuccessfulCreate  7m48s                  job-controller  Created pod: bordes-fallo-7-2kxdr
+  Normal  SuccessfulCreate  7m38s (x3 over 7m48s)  job-controller  (combined from similar events): Created pod: bordes-fallo-10-tqx8l
+  Normal  SuccessfulCreate  3m24s                  job-controller  Created pod: bordes-fallo-11-nggxx
+  Normal  SuccessfulCreate  3m23s                  job-controller  Created pod: bordes-fallo-13-7v89p
+  Normal  SuccessfulCreate  3m23s                  job-controller  Created pod: bordes-fallo-12-mgb4q
+  Normal  SuccessfulCreate  3m23s                  job-controller  Created pod: bordes-fallo-14-nnzj9
+  Normal  SuccessfulCreate  40s                    job-controller  Created pod: bordes-fallo-15-6v9wx
+  Normal  Completed         4s                     job-controller  Job completed
+
+{
+  "partes": 16,
+  "fotos": 100,
+  "errores": 0,
+  "tiempo_parte_min_s": 0.0,
+  "tiempo_parte_max_s": 24.3086,
+  "tiempo_parte_media_s": 5.8354,
+  "desbalance_max_sobre_media": 4.1657,
+  "cv_tiempos": 1.249,
+  "ventana_pared_s": 636.241,
+  "pods_por_nodo": {
+    "bordes-worker2": 6,
+    "bordes-worker3": 6,
+    "bordes-worker": 4
+  },
+  "estrategia": "bloques"
+}
+
+== Estado final por índice (agregado después de la corrida, 2026-12-07T01:07:34-06:00; la línea 'estado del Job' de arriba consultó un campo inexistente) ==
+backoffLimitPerIndex=2 completedIndexes=0-15 failedIndexes= succeeded=16 failed=1 startTime=2026-12-07T06:55:22Z completionTime=2026-12-07T07:07:03Z
+== Pods del índice 3 ==
+NAME                   READY   STATUS      RESTARTS   AGE   IP             NODE             NOMINATED NODE   READINESS GATES
+bordes-fallo-3-4mgcj   0/1     Error       0          12m   10.244.2.82    bordes-worker    <none>           <none>
+bordes-fallo-3-74s5l   0/1     Completed   0          10m   10.244.1.178   bordes-worker2   <none>           <none>

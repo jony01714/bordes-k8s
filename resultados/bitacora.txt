@@ -1,0 +1,127 @@
+Bitácora de ejecución (errores reales y correcciones)
+=====================================================
+
+2026-12-06 · Auditoría inicial
+- Error: datos/descarga/DIV2K_train_HR.zip incompleto (580567040 bytes); `unzip -l` -> "cannot find zipfile directory".
+  Corrección: se reanuda la descarga con `curl -L -C -` (el servidor acepta reanudar desde el byte 580567040).
+- Error: en el equipo falta OpenCV: `ModuleNotFoundError: No module named 'cv2'`.
+  Corrección: entorno virtual .venv con `pip install -r requirements.txt` (cv2 5.1.0, numpy 2.5.5, Pillow 13.0.0, matplotlib 3.11.2); `.venv/` añadido a .gitignore.
+- Error: clúster kind `bordes` (creado el 2026-11-24) con el control-plane en reinicio continuo: etcd, kube-apiserver,
+  kube-controller-manager y kube-scheduler en el intento 66-67, kubelet en CrashLoopBackOff, 6443 "connection refused";
+  el log de etcd estaba vacío (0 bytes). `kubectl get nodes` -> "Get https://127.0.0.1:34611/api?timeout=32s: EOF".
+  Corrección: `kind delete cluster --name bordes` y recreación con scripts/crear-cluster.sh.
+- Error al borrar: `kind delete cluster --name bordes` -> "cannot remove container "bordes-control-plane": could not kill
+  container: tried to kill container, but did not receive an exit event" (los 3 workers sí se borraron).
+  Corrección: el contenedor quedó en Exited (137); un segundo `kind delete cluster --name bordes` lo eliminó.
+- Dato del equipo: fs.inotify.max_user_watches = 65536, fs.inotify.max_user_instances = 128.
+
+2026-12-06 · Recreación del clúster (scripts/crear-cluster.sh, kindest/node:v1.37.0)
+- Creación correcta; `docker build` de bordes:1.0 tardó 155.8 s; `kind load docker-image` en los 4 nodos tardó >20 min.
+- Error: el `kubectl version` / `kubectl get nodes` final de crear-cluster.sh falló con
+  "Couldn't get current server API group list ... Get https://127.0.0.1:41561/api?timeout=32s: EOF" / "Unable to connect to the server: EOF".
+  Causa observada: el disco del equipo (sdb) estaba al 97 % de uso (iostat) por la prueba `unzip -tq` (19 min 58 s),
+  la carga de la imagen en los nodos y la extracción del dataset a la vez. etcd registró 7060 avisos
+  "apply request took too long" (p. ej. 1.587 s frente a 100 ms esperados); kube-apiserver se reinició 1 vez,
+  kube-controller-manager 6 veces y kube-scheduler 7 veces ("Leaderelection lost").
+  Resultado: sin intervención, a los ~37 min los 4 nodos quedaron Ready y el API respondió (Server Version v1.37.0).
+
+2026-12-06 · Fase 2 (scripts/fase2.sh)
+- Error: el Job bordes-fase2 terminó Complete (8/8, 6 min 32 s), pero ejecutar-job.sh falló con
+  "scripts/ejecutar-job.sh: line 39: datos/salida/bordes-fase2/pods.txt: Permission denied".
+  Causa: los pods corren como root; la carpeta datos/salida/bordes-fase2 que crean en el volumen compartido quedó
+  a nombre de root:root (drwxr-xr-x) y el usuario del equipo (uid 1000) no puede escribir en ella.
+  Evidencia: resultados/fase2/fase2-intento1-error.txt y resultados/fase2/pods-intento1.txt.
+  Corrección: k8s/job.yaml.tpl añade securityContext (runAsUser/runAsGroup = uid/gid del equipo, runAsNonRoot: true)
+  y scripts/ejecutar-job.sh exporta HOST_UID/HOST_GID para envsubst. La carpeta de root se borró desde el nodo
+  (`docker exec bordes-worker rm -rf /data/salida/bordes-fase2`) y la fase 2 se repitió.
+- Repetición correcta: bordes-fase2 Complete 8/8, T = 361 s (startTime 2026-12-07T00:11:39Z, completionTime 00:17:40Z),
+  400 fotos, 0 errores; pods en bordes-worker2 (4), bordes-worker3 (2), bordes-worker (2). Carpeta de salida a nombre de uid 1000.
+
+2026-12-06 · Corrida de calibración (no se suma a tiempos.csv)
+- `RUN_ID=bordes-calibracion LIMIT=0 scripts/ejecutar-job.sh ciclica 1 1` (800 fotos, TOTAL=16, p=1):
+  RESULTADO,ciclica,1,1,800 -> T(1) = 800 s; tiempo de reloj del script 13 min 22 s; 0 errores.
+  summary.json: tiempo por parte 13.35-76.59 s (media 34.75 s), desbalance max/media 2.2041, los 16 pods en bordes-worker2.
+  Evidencia: resultados/calibracion/. Antes de correr: disco /dev/sdb2 al 32 %, RAM disponible 6.1 GiB.
+
+2026-12-06 · Decisión: barrido con 400 de 800 fotos
+- Con 800 fotos la calibración midió T(1) = 800 s; la proyección del barrido (3 estrategias x 3 reps x
+  (T1 + T1/2 + T1/3.5 + T1/4)) fue 14657 s ≈ 4.07 h (estimación, no medición), por encima del límite de 3.5 h.
+- Se fija LIMIT=400 en config.env: las primeras 400 fotos en orden de nombre (0001.png-0400.png), el mismo subconjunto
+  que la fase 2. Proyección con 400 fotos (suponiendo tiempo proporcional al número de fotos): ≈ 2.04 h.
+- Barrido lanzado 2026-12-06T18:43:30-06:00 con systemd-inhibit --what=sleep:idle; registro en resultados/barrido.log.
+
+2026-12-06 · Barrido con 400 fotos detenido; barrido final con 100 fotos
+- Mediciones del intento con LIMIT=400 (lanzado 18:43:16): calentamiento bloques p=4 de 18:43:16 a 18:51:48 (8 min 32 s
+  de reloj, no registrado en tiempos.csv); bloques p=1 rep=1 T = 669 s (fin 19:03:07); bloques p=2 rep=1 quedó en 7/16
+  tareas cuando se detuvo (19:08) y el Job se borró sin registrar resultado.
+- Motivo de la detención: con 400 fotos T(1) = 669 s; con esa cifra la proyección del barrido completo superaba 3.5 h
+  y el plazo de entrega no lo permitía.
+- Las mediciones se conservan en resultados/calibracion/: tiempos-400fotos.csv, barrido-400fotos.log,
+  calentamiento-400fotos.marca (marca de fin del calentamiento) y la calibración de 800 fotos (calibracion.txt,
+  summary.json, pods.txt, job-status.yaml: ciclica p=1 T = 800 s). No se mezclan con el tiempos.csv final.
+- El tiempo entre ejecuciones fue ruidoso: con 400 fotos p=1 tardó 669 s frente a 800 s con 800 fotos; en la fase 1
+  las partes de 25 fotos tardaron de 7.40 s a 35.84 s y en la calibración las partes de 50 fotos de 13.35 s a 76.59 s.
+  Probablemente por efectos de disco/caché (disco lento, sdb llegó a 97 % de uso); no se midió por separado.
+- Decisión: LIMIT=100 en config.env (fotos 0001.png-0100.png, el mismo tamaño de subconjunto que la fase 1);
+  se conservan las 3 repeticiones y las 36 ejecuciones.
+- Barrido final (LIMIT=100) lanzado 2026-12-06T19:09:23-06:00 con systemd-inhibit --what=sleep:idle; registro en resultados/barrido.log.
+
+2026-12-06 · ERROR: dataset equivocado
+- Error: según la especificación del profesor (Moya), al equipo Jona | Karina le corresponde DIV2K VALIDATION
+  (DIV2K_valid_HR, 100 fotos). Hasta aquí se usó DIV2K_train_HR (800 fotos): dataset incorrecto.
+- Al detectarlo (19:26 aprox.) se detuvo el barrido con LIMIT=100 sobre train: el calentamiento (bloques p=4) fue de
+  19:09:20 a 19:14:55 (5 min 35 s de reloj) y bloques p=1 rep=1 quedó en 7/16 tareas tras 11 min; el Job se borró sin
+  registrar resultado (tiempos.csv solo tenía la cabecera).
+- Corrección: todo lo medido sobre train (fase 1, fase 2, calibraciones de 800 y 400 fotos, barridos interrumpidos,
+  entorno.txt anterior) se movió a resultados/descartado-dataset-train/. Se conserva, pero no forma parte de la entrega.
+  Se repite todo con DIV2K_valid_HR mediante scripts/descargar-datos.sh.
+
+2026-12-06 · Limpieza de datos del dataset equivocado (autorizada)
+- Descargado y verificado DIV2K_valid_HR con scripts/descargar-datos.sh div2k: 100 PNG (0801.png-0900.png),
+  zip de 429 MB sin errores (unzip -tq). La URL usada en el script es http://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_valid_HR.zip.
+- Borrado: datos/descarga/DIV2K_train_HR.zip (3.3G), datos/entrada/DIV2K_train_HR (3.3G) y las carpetas de salida de
+  las corridas sobre train en datos/salida/: bordes-fase2 (65M), local-bloques (17M), local-ciclica (1.7M),
+  bordes-calibracion (188K), bordes-warmup (140K), bordes-bloques-p1-r1 (68K), bordes-bloques-p2-r1 (76K).
+- Espacio libre en el disco: antes 295G, después 302G; liberados 7.15 GB.
+  Nota: el 97 % mencionado antes era la utilización de E/S del disco (iostat), no su ocupación; el disco estaba al 32-33 %.
+- Borrado también datos/prueba-corrupta (35M: 7 fotos copiadas de train + 2 archivos dañados de la prueba de la fase 1); se rehace con fotos de valid.
+
+2026-12-06 · Cambios de código y reconstrucción de la imagen
+- worker.py: estrategia "tamano" (LPT) por tamaño de archivo en bytes (os.stat); columna "bytes" en part-XXXX.csv;
+  "list_seconds" en part-XXXX.json. analyze.py: T(p) = promedio de 3 repeticiones (mediana/mín/máx como extra) y
+  desbalance I = max(t_i)/promedio(t_i) desde los part-XXXX.json. fallo.sh guarda todo en resultados/fallo.txt e incluye
+  `kubectl describe job bordes-fallo`. fase2.sh usa LIMIT=0 (las 100 fotos). Estructura: app/worker.py, app/merge.py,
+  app/Dockerfile, scripts/analyze.py; scripts y README actualizados. Se quitó Pillow de la imagen (el worker ya no lo usa).
+- Error: el primer `docker build -t bordes:1.0 app/` falló a los 1 min 24 s con
+  "failed to fetch anonymous token: Get https://auth.docker.io/token?...: net/http: TLS handshake timeout".
+  Corrección: reintento sin cambios (auth.docker.io respondió 200 en 0.59 s); la construcción terminó bien en 6 min 42 s.
+
+2026-12-06 · Fase 1, fase 2 y corrida de prueba con DIV2K_valid_HR (100 fotos)
+- Fase 1 (local-sim.sh, 4 índices): bloques/ciclica/tamano sin errores; desbalance max/media 1.1046 / 1.0960 / 1.0801.
+  Prueba de archivo dañado (0808_truncada.png, 0809_texto.png): ambos con estado=error, el lote termina (exit 0).
+- Fase 2: bordes-fase2 T = 128 s, 100 fotos, 0 errores; pods en bordes-worker2 (4), bordes-worker3 (3), bordes-worker (1).
+- Corrida de prueba `scripts/ejecutar-job.sh bloques 1 1` (no se registra en tiempos.csv): T = 420 s (7 min 1 s de reloj).
+  La suma de tiempo_total_s de las 16 partes fue 19.4 s; los pods arrancaron cada 26.6 s en promedio:
+  casi todo T(1) es arranque/gestión de pods, no cómputo. Con bloques y TOTAL=16 el reparto es 14 partes de 7 fotos,
+  una de 2 y una de 0 (techo de 100/16 = 7).
+- Barrido final con DIV2K_valid_HR (100 fotos, TOTAL=16) lanzado 2026-12-06T20:08:52-06:00 con systemd-inhibit --what=sleep:idle; registro en resultados/barrido.log.
+
+2026-12-07 · Fin del barrido, análisis y prueba de fallo
+- Barrido: 36/36 ejecuciones sin errores, de 20:12:03 a 00:52:31 (tras el calentamiento de 20:08:49 a 20:12:03);
+  analyze.py terminó con exit=0 a las 00:53:30.
+- Hallazgo: durante el barrido el control-plane se reinició muchas veces: kube-controller-manager pasó de 6 a 53
+  reinicios y kube-scheduler de 7 a 60 (contados desde la creación del clúster). Último motivo registrado:
+  "Failed to renew lease ... context deadline exceeded" / "leaderelection lost" (exit 1); kube-apiserver 6 reinicios
+  (último exit 137). etcd lleva 3808 avisos "took too long" en su contenedor actual. Esto retrasa la creación de pods y
+  probablemente explica parte de la variación de T entre repeticiones; no se midió cuántos reinicios cayeron en cada ejecución.
+- Prueba de fallo (scripts/fallo.sh): el Job bordes-fallo esperó ~80 s sin pods porque el controller-manager se acababa
+  de reiniciar. Resultado: índice 3 falló en el primer intento (bordes-fallo-3-4mgcj, Error, bordes-worker) y se reintentó
+  solo ese índice (bordes-fallo-3-74s5l, Completed, bordes-worker2); completedIndexes=0-15, succeeded=16, failed=1,
+  backoffLimitPerIndex=2; T = 701 s.
+- Error: la línea "estado del Job" de fallo.sh consultaba .status.succeededIndexes (no existe; el campo es
+  .status.completedIndexes) y el filtro de logs `grep -i fallo` coincidía con todos los pods (se llaman bordes-fallo-*).
+  Corrección: fallo.sh usa completedIndexes y filtra "FALLO INYECTADO|reintento". No se repitió la prueba (11 min);
+  el estado correcto se agregó al final de resultados/fallo.txt con la hora en que se consultó.
+- Demostración (scripts/demo.sh): estrategia tamano (menor T promedio en p = 4: 384.333 s frente a 385.333 s de bloques,
+  diferencia menor que la desviación estándar), 16 tareas, p = 4, con bordes: T = 571 s, 100 fotos, 0 errores;
+  pods en bordes-worker2 (8), bordes-worker3 (4), bordes-worker (4). Salidas: resultados/demo.txt, pods_wide.txt, mosaico.png.

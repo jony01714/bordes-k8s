@@ -1,0 +1,181 @@
+== Estrategia de la demostración: tamano (p = 4, 16 tareas, con imágenes de bordes) ==
+NAME                  READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+bordes-demo-0-pmkw5   0/1     Pending   0          1s    <none>   <none>   <none>           <none>
+bordes-demo-0-pmkw5   0/1     Pending   0          2s    <none>   bordes-worker2   <none>           <none>
+bordes-demo-1-jwsdl   0/1     Pending   0          1s    <none>   <none>           <none>           <none>
+bordes-demo-2-gzwvm   0/1     Pending   0          1s    <none>   <none>           <none>           <none>
+bordes-demo-1-jwsdl   0/1     Pending   0          2s    <none>   bordes-worker3   <none>           <none>
+bordes-demo-2-gzwvm   0/1     Pending   0          2s    <none>   bordes-worker    <none>           <none>
+bordes-demo-3-mmhdc   0/1     Pending   0          1s    <none>   <none>           <none>           <none>
+bordes-demo-3-mmhdc   0/1     Pending   0          2s    <none>   bordes-worker2   <none>           <none>
+bordes-demo-0-pmkw5   0/1     ContainerCreating   0          6s    <none>   bordes-worker2   <none>           <none>
+bordes-demo-1-jwsdl   0/1     ContainerCreating   0          5s    <none>   bordes-worker3   <none>           <none>
+bordes-demo-2-gzwvm   0/1     ContainerCreating   0          5s    <none>   bordes-worker    <none>           <none>
+bordes-demo-3-mmhdc   0/1     ContainerCreating   0          8s    <none>   bordes-worker2   <none>           <none>
+bordes-demo-1-jwsdl   0/1     ContainerCreating   0          32s   <none>   bordes-worker3   <none>           <none>
+bordes-demo-2-gzwvm   0/1     ContainerCreating   0          32s   <none>   bordes-worker    <none>           <none>
+bordes-demo-1-jwsdl   1/1     Running             0          41s   10.244.3.218   bordes-worker3   <none>           <none>
+bordes-demo-0-pmkw5   0/1     ContainerCreating   0          50s   <none>         bordes-worker2   <none>           <none>
+bordes-demo-2-gzwvm   1/1     Running             0          49s   10.244.2.87    bordes-worker    <none>           <none>
+bordes-demo-3-mmhdc   0/1     ContainerCreating   0          54s   <none>         bordes-worker2   <none>           <none>
+bordes-demo-2-gzwvm   0/1     Completed           0          57s   10.244.2.87    bordes-worker    <none>           <none>
+bordes-demo-0-pmkw5   1/1     Running             0          60s   10.244.1.182   bordes-worker2   <none>           <none>
+bordes-demo-1-jwsdl   0/1     Completed           0          62s   10.244.3.218   bordes-worker3   <none>           <none>
+bordes-demo-3-mmhdc   1/1     Running             0          61s   10.244.1.183   bordes-worker2   <none>           <none>
+bordes-demo-2-gzwvm   0/1     Completed           0          65s   10.244.2.87    bordes-worker    <none>           <none>
+bordes-demo-3-mmhdc   0/1     Completed           0          64s   10.244.1.183   bordes-worker2   <none>           <none>
+bordes-demo-4-844kb   0/1     Pending             0          1s    <none>         <none>           <none>           <none>
+bordes-demo-1-jwsdl   0/1     Completed           0          67s   10.244.3.218   bordes-worker3   <none>           <none>
+bordes-demo-0-pmkw5   0/1     Completed           0          68s   10.244.1.182   bordes-worker2   <none>           <none>
+bordes-demo-4-844kb   0/1     Pending             0          2s    <none>         bordes-worker    <none>           <none>
+bordes-demo-1-jwsdl   0/1     Completed           0          69s   10.244.3.218   bordes-worker3   <none>           <none>
+bordes-demo-3-mmhdc   0/1     Completed           0          68s   10.244.1.183   bordes-worker2   <none>           <none>
+bordes-demo-2-gzwvm   0/1     Completed           0          69s   10.244.2.87    bordes-worker    <none>           <none>
+bordes-demo-4-844kb   0/1     ContainerCreating   0          4s    <none>         bordes-worker    <none>           <none>
+bordes-demo-5-zntwb   0/1     Pending             0          2s    <none>         <none>           <none>           <none>
+bordes-demo-0-pmkw5   0/1     Completed           0          73s   10.244.1.182   bordes-worker2   <none>           <none>
+bordes-demo-7-l5l6t   0/1     Pending             0          2s    <none>         <none>           <none>           <none>
+bordes-demo-5-zntwb   0/1     Pending             0          5s    <none>         bordes-worker2   <none>           <none>
+bordes-demo-6-42j28   0/1     Pending             0          3s    <none>         <none>           <none>           <none>
+bordes-demo-7-l5l6t   0/1     Pending             0          4s    <none>         bordes-worker3   <none>           <none>
+bordes-demo-6-42j28   0/1     Pending             0          6s    <none>         bordes-worker2   <none>           <none>
+bordes-demo-3-mmhdc   0/1     Completed           0          78s   10.244.1.183   bordes-worker2   <none>           <none>
+bordes-demo-0-pmkw5   0/1     Completed           0          80s   10.244.1.182   bordes-worker2   <none>           <none>
+bordes-demo-1-jwsdl   0/1     Completed           0          79s   10.244.3.218   bordes-worker3   <none>           <none>
+bordes-demo-5-zntwb   0/1     ContainerCreating   0          10s   <none>         bordes-worker2   <none>           <none>
+bordes-demo-7-l5l6t   0/1     ContainerCreating   0          9s    <none>         bordes-worker3   <none>           <none>
+bordes-demo-6-42j28   0/1     ContainerCreating   0          19s   <none>         bordes-worker2   <none>           <none>
+bordes-demo-4-844kb   0/1     ContainerCreating   0          29s   <none>         bordes-worker    <none>           <none>
+bordes-demo-4-844kb   1/1     Running             0          42s   10.244.2.88    bordes-worker    <none>           <none>
+bordes-demo-7-l5l6t   0/1     ContainerCreating   0          39s   <none>         bordes-worker3   <none>           <none>
+bordes-demo-5-zntwb   0/1     ContainerCreating   0          48s   <none>         bordes-worker2   <none>           <none>
+bordes-demo-7-l5l6t   1/1     Running             0          50s   10.244.3.219   bordes-worker3   <none>           <none>
+bordes-demo-6-42j28   0/1     ContainerCreating   0          54s   <none>         bordes-worker2   <none>           <none>
+bordes-demo-5-zntwb   1/1     Running             0          63s   10.244.1.184   bordes-worker2   <none>           <none>
+bordes-demo-4-844kb   0/1     Completed           0          67s   10.244.2.88    bordes-worker    <none>           <none>
+bordes-demo-7-l5l6t   0/1     Completed           0          62s   10.244.3.219   bordes-worker3   <none>           <none>
+bordes-demo-6-42j28   1/1     Running             0          69s   10.244.1.185   bordes-worker2   <none>           <none>
+bordes-demo-6-42j28   0/1     Completed           0          76s   10.244.1.185   bordes-worker2   <none>           <none>
+bordes-demo-7-l5l6t   0/1     Completed           0          77s   10.244.3.219   bordes-worker3   <none>           <none>
+bordes-demo-4-844kb   0/1     Completed           0          83s   10.244.2.88    bordes-worker    <none>           <none>
+bordes-demo-5-zntwb   0/1     Completed           0          79s   10.244.1.184   bordes-worker2   <none>           <none>
+bordes-demo-5-zntwb   0/1     Completed           0          84s   10.244.1.184   bordes-worker2   <none>           <none>
+bordes-demo-6-42j28   0/1     Completed           0          82s   10.244.1.185   bordes-worker2   <none>           <none>
+bordes-demo-8-ngcgd   0/1     Pending             0          0s    <none>         <none>           <none>           <none>
+bordes-demo-10-59c52   0/1     Pending             0          0s    <none>         <none>           <none>           <none>
+bordes-demo-9-5c2jz    0/1     Pending             0          0s    <none>         <none>           <none>           <none>
+bordes-demo-11-dth2d   0/1     Pending             0          0s    <none>         <none>           <none>           <none>
+bordes-demo-4-844kb    0/1     Completed           0          5m41s   10.244.2.88    bordes-worker    <none>           <none>
+bordes-demo-6-42j28    0/1     Completed           0          5m35s   10.244.1.185   bordes-worker2   <none>           <none>
+bordes-demo-7-l5l6t    0/1     Completed           0          5m35s   10.244.3.219   bordes-worker3   <none>           <none>
+bordes-demo-5-zntwb    0/1     Completed           0          5m37s   10.244.1.184   bordes-worker2   <none>           <none>
+bordes-demo-8-ngcgd    0/1     Pending             0          15s     <none>         bordes-worker2   <none>           <none>
+bordes-demo-10-59c52   0/1     Pending             0          15s     <none>         bordes-worker3   <none>           <none>
+bordes-demo-9-5c2jz    0/1     Pending             0          15s     <none>         bordes-worker    <none>           <none>
+bordes-demo-11-dth2d   0/1     Pending             0          15s     <none>         bordes-worker2   <none>           <none>
+bordes-demo-10-59c52   0/1     ContainerCreating   0          16s     <none>         bordes-worker3   <none>           <none>
+bordes-demo-9-5c2jz    0/1     ContainerCreating   0          16s     <none>         bordes-worker    <none>           <none>
+bordes-demo-8-ngcgd    0/1     ContainerCreating   0          16s     <none>         bordes-worker2   <none>           <none>
+bordes-demo-11-dth2d   0/1     ContainerCreating   0          16s     <none>         bordes-worker2   <none>           <none>
+bordes-demo-10-59c52   0/1     ContainerCreating   0          38s     <none>         bordes-worker3   <none>           <none>
+bordes-demo-9-5c2jz    0/1     ContainerCreating   0          38s     <none>         bordes-worker    <none>           <none>
+bordes-demo-8-ngcgd    0/1     ContainerCreating   0          50s     <none>         bordes-worker2   <none>           <none>
+bordes-demo-10-59c52   1/1     Running             0          51s     10.244.3.220   bordes-worker3   <none>           <none>
+bordes-demo-9-5c2jz    1/1     Running             0          51s     10.244.2.89    bordes-worker    <none>           <none>
+bordes-demo-11-dth2d   0/1     ContainerCreating   0          55s     <none>         bordes-worker2   <none>           <none>
+bordes-demo-8-ngcgd    1/1     Running             0          64s     10.244.1.186   bordes-worker2   <none>           <none>
+bordes-demo-11-dth2d   1/1     Running             0          67s     10.244.1.187   bordes-worker2   <none>           <none>
+bordes-demo-9-5c2jz    0/1     Completed           0          72s     10.244.2.89    bordes-worker    <none>           <none>
+bordes-demo-11-dth2d   0/1     Completed           0          77s     10.244.1.187   bordes-worker2   <none>           <none>
+bordes-demo-10-59c52   0/1     Completed           0          77s     10.244.3.220   bordes-worker3   <none>           <none>
+bordes-demo-9-5c2jz    0/1     Completed           0          79s     10.244.2.89    bordes-worker    <none>           <none>
+bordes-demo-8-ngcgd    0/1     Completed           0          79s     10.244.1.186   bordes-worker2   <none>           <none>
+bordes-demo-10-59c52   0/1     Completed           0          81s     10.244.3.220   bordes-worker3   <none>           <none>
+bordes-demo-11-dth2d   0/1     Completed           0          81s     10.244.1.187   bordes-worker2   <none>           <none>
+bordes-demo-12-xpxxz   0/1     Pending             0          1s      <none>         <none>           <none>           <none>
+bordes-demo-12-xpxxz   0/1     Pending             0          2s      <none>         bordes-worker3   <none>           <none>
+bordes-demo-8-ngcgd    0/1     Completed           0          83s     10.244.1.186   bordes-worker2   <none>           <none>
+bordes-demo-9-5c2jz    0/1     Completed           0          84s     10.244.2.89    bordes-worker    <none>           <none>
+bordes-demo-8-ngcgd    0/1     Completed           0          84s     10.244.1.186   bordes-worker2   <none>           <none>
+bordes-demo-12-xpxxz   0/1     ContainerCreating   0          4s      <none>         bordes-worker3   <none>           <none>
+bordes-demo-13-vmq8g   0/1     Pending             0          1s      <none>         <none>           <none>           <none>
+bordes-demo-13-vmq8g   0/1     Pending             0          3s      <none>         bordes-worker2   <none>           <none>
+bordes-demo-15-m7vkg   0/1     Pending             0          2s      <none>         <none>           <none>           <none>
+bordes-demo-14-fbk87   0/1     Pending             0          2s      <none>         <none>           <none>           <none>
+bordes-demo-15-m7vkg   0/1     Pending             0          4s      <none>         bordes-worker    <none>           <none>
+bordes-demo-14-fbk87   0/1     Pending             0          4s      <none>         bordes-worker2   <none>           <none>
+bordes-demo-10-59c52   0/1     Completed           0          92s     10.244.3.220   bordes-worker3   <none>           <none>
+bordes-demo-11-dth2d   0/1     Completed           0          92s     10.244.1.187   bordes-worker2   <none>           <none>
+bordes-demo-8-ngcgd    0/1     Completed           0          92s     10.244.1.186   bordes-worker2   <none>           <none>
+bordes-demo-13-vmq8g   0/1     ContainerCreating   0          7s      <none>         bordes-worker2   <none>           <none>
+bordes-demo-15-m7vkg   0/1     ContainerCreating   0          8s      <none>         bordes-worker    <none>           <none>
+bordes-demo-14-fbk87   0/1     ContainerCreating   0          14s     <none>         bordes-worker2   <none>           <none>
+bordes-demo-12-xpxxz   0/1     ContainerCreating   0          23s     <none>         bordes-worker3   <none>           <none>
+bordes-demo-12-xpxxz   1/1     Running             0          37s     10.244.3.221   bordes-worker3   <none>           <none>
+bordes-demo-15-m7vkg   0/1     ContainerCreating   0          35s     <none>         bordes-worker    <none>           <none>
+bordes-demo-13-vmq8g   0/1     ContainerCreating   0          43s     <none>         bordes-worker2   <none>           <none>
+bordes-demo-15-m7vkg   1/1     Running             0          42s     10.244.2.90    bordes-worker    <none>           <none>
+bordes-demo-14-fbk87   0/1     ContainerCreating   0          45s     <none>         bordes-worker2   <none>           <none>
+bordes-demo-13-vmq8g   1/1     Running             0          58s     10.244.1.188   bordes-worker2   <none>           <none>
+bordes-demo-14-fbk87   1/1     Running             0          63s     10.244.1.189   bordes-worker2   <none>           <none>
+bordes-demo-15-m7vkg   0/1     Completed           0          63s     10.244.2.90    bordes-worker    <none>           <none>
+bordes-demo-14-fbk87   0/1     Completed           0          66s     10.244.1.189   bordes-worker2   <none>           <none>
+bordes-demo-12-xpxxz   0/1     Completed           0          71s     10.244.3.221   bordes-worker3   <none>           <none>
+bordes-demo-12-xpxxz   0/1     Completed           0          75s     10.244.3.221   bordes-worker3   <none>           <none>
+bordes-demo-13-vmq8g   0/1     Completed           0          71s     10.244.1.188   bordes-worker2   <none>           <none>
+bordes-demo-15-m7vkg   0/1     Completed           0          73s     10.244.2.90    bordes-worker    <none>           <none>
+bordes-demo-12-xpxxz   0/1     Completed           0          79s     10.244.3.221   bordes-worker3   <none>           <none>
+bordes-demo-13-vmq8g   0/1     Completed           0          75s     10.244.1.188   bordes-worker2   <none>           <none>
+bordes-demo-12-xpxxz   0/1     Completed           0          80s     10.244.3.221   bordes-worker3   <none>           <none>
+bordes-demo-14-fbk87   0/1     Completed           0          75s     10.244.1.189   bordes-worker2   <none>           <none>
+bordes-demo-13-vmq8g   0/1     Completed           0          79s     10.244.1.188   bordes-worker2   <none>           <none>
+bordes-demo-14-fbk87   0/1     Completed           0          78s     10.244.1.189   bordes-worker2   <none>           <none>
+bordes-demo-15-m7vkg   0/1     Completed           0          78s     10.244.2.90    bordes-worker    <none>           <none>
+RESULTADO,tamano,4,1,571
+
+== kubectl get job bordes-demo ==
+NAME          STATUS     COMPLETIONS   DURATION   AGE
+bordes-demo   Complete   16/16         9m31s      9m37s
+
+== kubectl get pods -o wide (nodo de cada índice) ==
+NAME                   READY   STATUS      RESTARTS   AGE     IP             NODE             NOMINATED NODE   READINESS GATES
+bordes-demo-0-pmkw5    0/1     Completed   0          9m37s   10.244.1.182   bordes-worker2   <none>           <none>
+bordes-demo-1-jwsdl    0/1     Completed   0          9m36s   10.244.3.218   bordes-worker3   <none>           <none>
+bordes-demo-10-59c52   0/1     Completed   0          2m49s   10.244.3.220   bordes-worker3   <none>           <none>
+bordes-demo-11-dth2d   0/1     Completed   0          2m49s   10.244.1.187   bordes-worker2   <none>           <none>
+bordes-demo-12-xpxxz   0/1     Completed   0          88s     10.244.3.221   bordes-worker3   <none>           <none>
+bordes-demo-13-vmq8g   0/1     Completed   0          84s     10.244.1.188   bordes-worker2   <none>           <none>
+bordes-demo-14-fbk87   0/1     Completed   0          83s     10.244.1.189   bordes-worker2   <none>           <none>
+bordes-demo-15-m7vkg   0/1     Completed   0          83s     10.244.2.90    bordes-worker    <none>           <none>
+bordes-demo-2-gzwvm    0/1     Completed   0          9m36s   10.244.2.87    bordes-worker    <none>           <none>
+bordes-demo-3-mmhdc    0/1     Completed   0          9m35s   10.244.1.183   bordes-worker2   <none>           <none>
+bordes-demo-4-844kb    0/1     Completed   0          8m30s   10.244.2.88    bordes-worker    <none>           <none>
+bordes-demo-5-zntwb    0/1     Completed   0          8m26s   10.244.1.184   bordes-worker2   <none>           <none>
+bordes-demo-6-42j28    0/1     Completed   0          8m24s   10.244.1.185   bordes-worker2   <none>           <none>
+bordes-demo-7-l5l6t    0/1     Completed   0          8m24s   10.244.3.219   bordes-worker3   <none>           <none>
+bordes-demo-8-ngcgd    0/1     Completed   0          2m49s   10.244.1.186   bordes-worker2   <none>           <none>
+bordes-demo-9-5c2jz    0/1     Completed   0          2m49s   10.244.2.89    bordes-worker    <none>           <none>
+
+mosaico.png con 12 imágenes
+{
+  "partes": 16,
+  "fotos": 100,
+  "errores": 0,
+  "tiempo_parte_min_s": 1.2658,
+  "tiempo_parte_max_s": 11.1677,
+  "tiempo_parte_media_s": 3.8535,
+  "desbalance_max_sobre_media": 2.8981,
+  "cv_tiempos": 0.8973,
+  "ventana_pared_s": 517.0671,
+  "pods_por_nodo": {
+    "bordes-worker2": 8,
+    "bordes-worker3": 4,
+    "bordes-worker": 4
+  },
+  "estrategia": "tamano"
+}
+Mosaico: resultados/mosaico.png · Pods: resultados/pods_wide.txt
+
+real	9m39.321s
+user	0m25.282s
+sys	0m8.793s

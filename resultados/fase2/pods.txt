@@ -1,0 +1,9 @@
+NAME                   READY   STATUS      RESTARTS   AGE     IP            NODE             NOMINATED NODE   READINESS GATES
+bordes-fase2-0-5f8s7   0/1     Completed   0          2m16s   10.244.1.68   bordes-worker2   <none>           <none>
+bordes-fase2-1-f86w2   0/1     Completed   0          2m15s   10.244.3.25   bordes-worker3   <none>           <none>
+bordes-fase2-2-ccgvp   0/1     Completed   0          2m15s   10.244.2.14   bordes-worker    <none>           <none>
+bordes-fase2-3-l4654   0/1     Completed   0          2m15s   10.244.1.69   bordes-worker2   <none>           <none>
+bordes-fase2-4-tgsfn   0/1     Completed   0          98s     10.244.3.26   bordes-worker3   <none>           <none>
+bordes-fase2-5-h4pw2   0/1     Completed   0          97s     10.244.3.27   bordes-worker3   <none>           <none>
+bordes-fase2-6-vdslb   0/1     Completed   0          89s     10.244.1.70   bordes-worker2   <none>           <none>
+bordes-fase2-7-gwxjd   0/1     Completed   0          70s     10.244.1.71   bordes-worker2   <none>           <none>

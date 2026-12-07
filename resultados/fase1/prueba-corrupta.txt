@@ -1,0 +1,28 @@
+# Prueba de archivo dañado: 7 PNG válidos (0801-0807) + 0808_truncada.png (primeros 50000 bytes de 0808.png) + 0809_texto.png (texto con extensión .png)
+[worker 0/4] estrategia=tamano fotos=3 de 9
+libpng error: Read Error
+[worker 0] ERROR en 0808_truncada.png: no se pudo decodificar
+[worker 0] ERROR en 0809_texto.png: no se pudo decodificar
+[worker 0] listo en 0.24 s
+[worker 1/4] estrategia=tamano fotos=2 de 9
+[worker 1] listo en 0.49 s
+[worker 2/4] estrategia=tamano fotos=2 de 9
+[worker 2] listo en 0.47 s
+[worker 3/4] estrategia=tamano fotos=2 de 9
+[worker 3] listo en 0.44 s
+mosaico.png con 7 imágenes
+{
+  "partes": 4,
+  "fotos": 9,
+  "errores": 2,
+  "tiempo_parte_min_s": 0.2408,
+  "tiempo_parte_max_s": 0.4864,
+  "tiempo_parte_media_s": 0.4084,
+  "desbalance_max_sobre_media": 1.1911,
+  "cv_tiempos": 0.2409,
+  "ventana_pared_s": 2.4398,
+  "pods_por_nodo": {
+    "jony-vivobook": 4
+  },
+  "estrategia": "tamano"
+}

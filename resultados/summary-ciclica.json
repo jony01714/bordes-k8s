@@ -1,0 +1,17 @@
+{
+  "partes": 16,
+  "fotos": 100,
+  "errores": 0,
+  "tiempo_parte_min_s": 1.0908,
+  "tiempo_parte_max_s": 9.0346,
+  "tiempo_parte_media_s": 3.1935,
+  "desbalance_max_sobre_media": 2.8291,
+  "cv_tiempos": 0.7491,
+  "ventana_pared_s": 272.27,
+  "pods_por_nodo": {
+    "bordes-worker2": 8,
+    "bordes-worker3": 6,
+    "bordes-worker": 2
+  },
+  "estrategia": "ciclica"
+}
