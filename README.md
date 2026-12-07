@@ -2,6 +2,8 @@
 
 Equipo **Jona | Karina** · dataset **div2k** (DIV2K validation, `DIV2K_valid_HR`, 100 fotos) · UPQ, Cómputo de Alto Rendimiento.
 
+> **Examen (clúster k3s multinodo real, NFS, imagen en GHCR):** ver [`examen/README.md`](examen/README.md).
+
 Un Job indexado de Kubernetes (`completionMode: Indexed`, 16 `completions`) reparte un lote de fotos entre pods.
 Cada pod lee su `JOB_COMPLETION_INDEX`, decide qué fotos le tocan según la estrategia de reparto y aplica:
 escala de grises → desenfoque gaussiano → Sobel → umbral. `parallelism` (p) fija cuántos pods corren a la vez.

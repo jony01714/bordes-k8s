@@ -27,3 +27,5 @@ id_rsa*
 id_ed25519*
 examen/resultados/salidas/
 examen/resultados/azure/*.json
+examen/resultados/.warmup-cluster
+examen/resultados/.fault_run.out
