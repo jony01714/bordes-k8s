@@ -15,3 +15,15 @@ __pycache__/
 config.env
 resultados/calibracion/
 resultados/.warmup
+# Examen (k3s multinodo): nunca versionar credenciales, kubeconfigs ni salidas crudas
+!examen/resultados/**/*.png
+examen/**/*.env.local
+examen/**/secrets*
+*.kubeconfig
+k3s.yaml
+node-token
+*.pem
+id_rsa*
+id_ed25519*
+examen/resultados/salidas/
+examen/resultados/azure/*.json

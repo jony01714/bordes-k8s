@@ -1,0 +1,15 @@
+# PVC ligado explícitamente al PV bordes-nfs. `kubectl get pvc bordes-datos` debe mostrar Bound.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: bordes-datos
+  labels:
+    app: bordes
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  volumeName: bordes-nfs
+  resources:
+    requests:
+      storage: 50Gi

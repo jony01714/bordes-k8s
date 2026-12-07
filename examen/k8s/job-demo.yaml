@@ -1,0 +1,81 @@
+# GENERADO desde k8s/job.yaml con k8s/demo.env (no editar a mano):
+#   set -a; . examen/k8s/demo.env; set +a; envsubst < examen/k8s/job.yaml > examen/k8s/job-demo.yaml
+# Job indexado del examen (misma app que en kind): imagen del registro, PVC NFS en /data,
+# reparto entre nodos y tolerancia a `kubectl drain`.
+# Plantilla: scripts/run_job.sh sustituye con envsubst
+#   RUN_ID, TOTAL (completions), P (parallelism), STRATEGY (bloques|tamano), INPUT_DIR, LIMIT,
+#   SAVE_EDGES, IMAGE, CPU_REQUEST, CPU_LIMIT
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: bordes-demo
+  labels:
+    app: bordes
+spec:
+  completionMode: Indexed
+  completions: 8
+  parallelism: 4
+  # Reintentos por índice: un índice que falla de verdad (exit != 0) se reintenta hasta 2 veces
+  # sin consumir el presupuesto de los demás índices.
+  backoffLimitPerIndex: 2
+  maxFailedIndexes: 0          # si un índice agota sus reintentos, el Job falla (no hay resultados parciales)
+  # Desalojos (drain, preempción, presión del nodo) NO son fallos del programa: el pod recibe la condición
+  # DisruptionTarget y con Ignore no cuenta para backoffLimitPerIndex; el índice se vuelve a crear en otro nodo.
+  podFailurePolicy:
+    rules:
+      - action: Ignore
+        onPodConditions:
+          - type: DisruptionTarget
+  podReplacementPolicy: Failed # el reemplazo se crea cuando el pod desalojado terminó del todo
+  template:
+    metadata:
+      labels:
+        app: bordes
+    spec:
+      restartPolicy: Never     # requerido por backoffLimitPerIndex y podFailurePolicy
+      terminationGracePeriodSeconds: 10
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          nodeTaintsPolicy: Honor   # un nodo acordonado (drain) deja de contar para el reparto
+          labelSelector:
+            matchLabels:
+              batch.kubernetes.io/job-name: bordes-demo
+      containers:
+        - name: worker
+          image: ghcr.io/jony01714/bordes:1.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: STRATEGY
+              value: "bloques"
+            - name: TOTAL
+              value: "8"
+            - name: RUN_ID
+              value: "bordes-demo"
+            - name: INPUT_DIR
+              value: "/data/entrada/div2k-400"
+            - name: OUT_DIR
+              value: "/data/salida"
+            - name: LIMIT
+              value: "400"
+            - name: SAVE_EDGES
+              value: "1"
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+          volumeMounts:
+            - name: datos
+              mountPath: /data
+      volumes:
+        - name: datos
+          persistentVolumeClaim:
+            claimName: bordes-datos

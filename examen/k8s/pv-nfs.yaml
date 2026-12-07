@@ -1,0 +1,22 @@
+# PersistentVolume NFS que apunta al servidor NFS del líder (/srv/datos).
+# Plantilla: el IP del servidor se sustituye con envsubst:
+#   NFS_SERVER=192.168.1.10 envsubst '${NFS_SERVER}' < examen/k8s/pv-nfs.yaml | kubectl apply -f -
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: bordes-nfs
+  labels:
+    app: bordes
+spec:
+  capacity:
+    storage: 50Gi
+  accessModes:
+    - ReadWriteMany            # todos los pods, en cualquier nodo, leen y escriben a la vez
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""         # PV estático: evita que el local-path de k3s lo aprovisione
+  mountOptions:
+    - nfsvers=4.1
+    - hard
+  nfs:
+    server: ${NFS_SERVER}
+    path: /srv/datos
