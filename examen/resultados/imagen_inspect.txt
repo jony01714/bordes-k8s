@@ -1,0 +1,26 @@
+Name:      ghcr.io/jony01714/bordes:1.0
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:6fc7de0219a555f4712c7e86b486d5a691e3d183f0dd90a9fc0cd2b285c98475
+           
+Manifests: 
+  Name:        ghcr.io/jony01714/bordes:1.0@sha256:4027d7d09b6baa5663b935122029d8d450f7891e39a4b94f26bf15139416a582
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+               
+  Name:        ghcr.io/jony01714/bordes:1.0@sha256:11b56cbaa3c411d0d4926b97bf56439d5298ce3d4064ec81093df825594cf617
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/arm64
+               
+  Name:        ghcr.io/jony01714/bordes:1.0@sha256:cc3012d130377a9d9392ea6f71248249ca63156b8b3a1b49fac31ee5e1ab0527
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:4027d7d09b6baa5663b935122029d8d450f7891e39a4b94f26bf15139416a582
+    vnd.docker.reference.type:   attestation-manifest
+               
+  Name:        ghcr.io/jony01714/bordes:1.0@sha256:77b1e542cce2e1172fbb9a3af18491824dfee893c47812654ad678c200b9f29c
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:11b56cbaa3c411d0d4926b97bf56439d5298ce3d4064ec81093df825594cf617
+    vnd.docker.reference.type:   attestation-manifest
