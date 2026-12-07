@@ -1,0 +1,81 @@
+# Muestreador por nodo para buscar el cuello de botella (lo controla examen/scripts/monitor.sh).
+# DaemonSet con busybox (NO usa la imagen bordes: así no "calienta" los nodos para la medición fría/caliente).
+# hostNetwork + hostPID: /proc/stat, /proc/diskstats, /proc/net/dev y /proc/1/mountstats son los del nodo.
+# Imprime contadores ACUMULADOS en CSV por stdout cada INTERVALO s; compare.py calcula las tasas.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bordes-monitor
+  labels:
+    app: bordes-monitor
+data:
+  muestrear.sh: |
+    #!/bin/sh
+    # epoch,uptime,nodo,cpu_user,cpu_nice,cpu_system,cpu_idle,cpu_iowait,cpu_irq,cpu_softirq,cpu_steal,ncpu,
+    # net_rx_bytes,net_tx_bytes,disk_read_sectors,disk_write_sectors,disk_io_ms,
+    # nfs_cli_read_bytes,nfs_cli_write_bytes,nfsd_read_bytes,nfsd_write_bytes
+    while true; do
+      E=$(date +%s); U=$(cut -d' ' -f1 /proc/uptime)
+      CPU=$(awk '/^cpu /{print $2","$3","$4","$5","$6","$7","$8","$9}' /proc/stat)
+      N=$(grep -c '^cpu[0-9]' /proc/stat)
+      # interfaces físicas: se excluyen lo y las virtuales de Kubernetes/contenedores
+      NET=$(awk 'NR>2{sub(/^ +/, ""); n=split($0, a, /[: ]+/); if(a[1] ~ /^(lo|cni|flannel|veth|docker|kube|tun|br-)/) next;
+                          rx+=a[2]; tx+=a[10]} END{printf "%.0f,%.0f", rx, tx}' /proc/net/dev)
+      # discos completos (no particiones)
+      DSK=$(awk '$3 ~ /^(sd[a-z]+|vd[a-z]+|xvd[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+)$/{r+=$6; w+=$10; if($13>io) io=$13}
+                 END{printf "%.0f,%.0f,%.0f", r, w, io}' /proc/diskstats)
+      # cliente NFS (montajes del kubelet en el espacio de montaje del host): bytes leídos/escritos al servidor.
+      # Varios pods montan el mismo export y comparten contadores: se toma un valor por dispositivo.
+      CLI=$(awk '$1=="device"{dev=$2; nfs=($0 ~ / with fstype nfs/); next} nfs && $1=="bytes:"{r[dev]=$6; w[dev]=$7}
+                 END{for(d in r){R+=r[d]; W+=w[d]} printf "%.0f,%.0f", R, W}' /proc/1/mountstats 2>/dev/null || echo "0,0")
+      # servidor NFS (solo en el líder): línea "io <bytes leídos> <bytes escritos>"
+      SRV=$(awk '$1=="io"{printf "%.0f,%.0f", $2, $3; f=1} END{if(!f) printf "0,0"}' /proc/net/rpc/nfsd 2>/dev/null || echo "0,0")
+      echo "$E,$U,$NODE_NAME,$CPU,$N,$NET,$DSK,$CLI,$SRV"
+      sleep "$INTERVALO"
+    done
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: bordes-monitor
+  labels:
+    app: bordes-monitor
+spec:
+  selector:
+    matchLabels:
+      app: bordes-monitor
+  template:
+    metadata:
+      labels:
+        app: bordes-monitor
+    spec:
+      hostNetwork: true
+      hostPID: true
+      tolerations:
+        - operator: Exists     # también en el líder y en nodos acordonados
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: muestreador
+          image: busybox:1.37
+          command: ["sh", "/monitor/muestrear.sh"]
+          env:
+            - name: INTERVALO
+              value: "2"
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 32Mi
+          volumeMounts:
+            - name: script
+              mountPath: /monitor
+      volumes:
+        - name: script
+          configMap:
+            name: bordes-monitor
